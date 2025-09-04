@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Realtime Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <div class="auth-card" id="auth">
+      <h2>Login / Signup</h2>
+      <input id="username" placeholder="Username" />
+      <input id="password" placeholder="Password" type="password" />
+      <div class="row">
+        <button id="signupBtn">Sign Up</button>
+        <button id="loginBtn">Log In</button>
+      </div>
+      <p id="authMsg"></p>
+    </div>
+
+    <div class="chat" id="chat" style="display:none;">
+      <aside class="sidebar">
+        <h3>Welcome, <span id="meName"></span></h3>
+        <div class="block">
+          <h4>Rooms</h4>
+          <div class="row">
+            <input id="roomName" placeholder="room name (e.g. general)" />
+            <button id="joinRoomBtn">Join</button>
+          </div>
+          <ul id="rooms"></ul>
+        </div>
+
+        <div class="block">
+          <h4>Users</h4>
+          <ul id="users"></ul>
+        </div>
+
+        <div class="block small">
+          <label><input type="checkbox" id="notifyToggle" /> Notifications</label>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="currentRoom" class="room-title">general</div>
+        <div id="messages" class="messages"></div>
+        <div class="composer">
+          <input id="messageInput" placeholder="Type a message..." />
+          <input type="file" id="fileInput" />
+          <button id="sendBtn">Send</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
